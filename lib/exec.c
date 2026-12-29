@@ -90,6 +90,8 @@ char *parsfnm(const char *cmdline, struct fcb far *fcbptr, int option);
 	"ok:" \
 	__parm [__ds __si] [__es __di] [__ax] __value [__ds __si] __modify [__ax __es]
 #endif
+#elif defined(__riscv)
+char *parsfnm(const char *cmdline, struct fcb far *fcbptr, int option);
 #else /* __GNUC__ */
 static char *parsfnm(const char *cmdline, struct fcb far *fcbptr, int option)
 {
@@ -108,9 +110,15 @@ static char *parsfnm(const char *cmdline, struct fcb far *fcbptr, int option)
 struct ExecBlock
 {
 	word segOfEnv;
+#ifdef __riscv
+	word reserved;
+#endif
 	char far *cmdLine;
 	struct fcb far *fcb1;
 	struct fcb far *fcb2;
+#ifdef __riscv
+	void *sp, *pc;
+#endif
 };
 
 #include "algndflt.h"

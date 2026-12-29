@@ -57,6 +57,6 @@ word nxtMCB(word mcb)
 	assert(mcb);
 
 	DBG_RETURN_BI( peekb(mcb, 0) == 'M'
-		? MCB2SEG(mcb) + peekw(mcb, MCB_OFF_SIZE)
+		? MCB2SEG(mcb) + peekseg(mcb, MCB_OFF_SIZE)
 		: 0)
 }

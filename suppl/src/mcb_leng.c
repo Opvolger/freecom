@@ -68,7 +68,7 @@ unsigned mcb_length(const word segm)
 		DBG_RETURN_I( 0)
 	}
 
-	length = peekw(SEG2MCB(segm), MCB_OFF_SIZE);	/* len of block in paras */
+	length = peekseg(SEG2MCB(segm), MCB_OFF_SIZE);	/* len of block in paras */
 
 	DBG_RETURN_BI( length >= 4096?	/* larger than 64KB */
 		~0: length << 4)

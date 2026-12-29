@@ -17,7 +17,7 @@
 #undef stderr
 extern FILE *stdin, *stdout, *stderr;
 #undef fileno
-#define fileno(f) ((int)(f))
+#define fileno(f) ((int)(size_t)(f))
 #endif
 
 #include "../include/datefunc.h"
@@ -56,8 +56,15 @@ typedef enum {
 	unsigned far *maxx = MK_FP(0x40, 0x4a);
 	unsigned char far *maxy = MK_FP(0x40, 0x84);
 */
+#ifdef __riscv			/* no BIOS data area */
+#define MAX_X 80
+#define MAX_Y 24
+#define BIOS_TICKS bios_ticks()
+#else
+#define BIOS_TICKS (*(unsigned far *)MK_FP(0x40,0x6c))
 #define MAX_X (*(unsigned int  far*)MK_FP(0x40, 0x4a))
 #define MAX_Y (*(unsigned char far*)MK_FP(0x40, 0x84) == 0 ? 24 : *(unsigned char far*)MK_FP(0x40, 0x84)) /* when 0040:0084 contains 0, assume 25 rows (CGA...) */
+#endif
 #define SCREEN_COLS MAX_X
 #define SCREEN_ROWS (MAX_Y + 1)
 

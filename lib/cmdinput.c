@@ -17,6 +17,12 @@
 
 static unsigned orgx, orgy;		/* start of current command input */
 
+#ifdef __riscv			/* no BIOS data area: ask INT 10h */
+#include <conio.h>
+unsigned mywherex (void) { return wherex(); }
+unsigned mywherey (void) { return wherey(); }
+#else
+#undef MK_PTR
 #define MK_PTR(type,seg,ofs) ((type FAR*) MK_FP (seg, ofs))
 /* safer edition of MK_FP (Arkady) */
 typedef struct { unsigned char col, row; } SCRPOS;
@@ -29,6 +35,7 @@ unsigned mywherex (void) {
 unsigned mywherey (void) {
     return _scr_pos_array [_scr_page].row + 1;
 }
+#endif
 
 #undef _NOCURSOR
 #undef _NORMALCURSOR

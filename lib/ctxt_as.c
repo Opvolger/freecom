@@ -20,8 +20,8 @@
 #include "../include/command.h"
 #include "../include/context.h"
 
-#if UINT_MAX != 65535U
-#error "sizeof(unsigned) != 2 is not supported"
+#if USHRT_MAX != 65535U
+#error "sizeof(unsigned short) != 2 is not supported"
 #endif
 
 int ctxtAddStatus(const Context_Tag tag)
@@ -30,8 +30,8 @@ int ctxtAddStatus(const Context_Tag tag)
 
 	ctxtCheckInfoTag(tag);
 
-	*(unsigned*)value = CTXT_INFO(tag, sizemax) | 0x8001;
-	value[sizeof(unsigned)] = 0;
+	*(unsigned short*)value = CTXT_INFO(tag, sizemax) | 0x8001;
+	value[sizeof(unsigned short)] = 0;
 
 
 	return ctxtSet(tag, 0, value);

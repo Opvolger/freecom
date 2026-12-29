@@ -36,7 +36,11 @@
 
 word mcb_env(const word segm);
 #ifdef NDEBUG
+#ifdef __riscv
+#define mcb_env(mcb) peekseg((mcb), SEG_OFFSET + PSP_OFF_ENV)
+#else
 #define mcb_env(mcb) peekw((mcb), SEG_OFFSET + 0x2c)
+#endif
 #endif
 
 #include <algnbyte.h>
@@ -44,8 +48,12 @@ struct MCB {
 	byte mcb_type;		/* type of MCB, 'Z': no following MCB, 'M': following */
 	word mcb_ownerPSP;	/* PSP number of owner of this block */
 	word mcb_size;		/* size of this MCB */
+#ifdef __riscv			/* the segments have 32 bits, the MCB still 16 bytes */
+	byte mcb_name[7];
+#else
 	byte mcb_rsrvd[3];	/* unused */
 	byte mcb_name[8];	/* name of program file name if PSP created in exec() */
+#endif
 };
 #include <algndflt.h>
 struct SUPPL_verify_alignment_MCB {
@@ -54,8 +62,13 @@ struct SUPPL_verify_alignment_MCB {
 	/* Don't use these constant; use offsetof(struct MCB, xxx) instead */
 #define MCB_OFF_TYPE 0
 #define MCB_OFF_OWNER 1
+#ifdef __riscv
+#define MCB_OFF_SIZE 5
+#define MCB_OFF_NAME 9
+#else
 #define MCB_OFF_SIZE 3
 #define MCB_OFF_NAME 8
+#endif
 
 #ifdef _MICROC_
 #define MCB_WALKFUNC int *

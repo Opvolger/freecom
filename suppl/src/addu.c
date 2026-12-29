@@ -46,7 +46,9 @@ va: !0 if arethemtic overflow occured\item 0: no overflow
 
 int addu(nM(unsigned * const) u1, nM(const unsigned) u2)
 {
-#if defined(__GNUC__)
+#if defined(__riscv)
+	return __builtin_add_overflow(*u1, u2, u1) ? -1 : 0;
+#elif defined(__GNUC__)
 	int ret;
 	asm("add %2, %1; sbb %0, %0": "=r"(ret), "+m"(*u1): "r"(u2));
 	return ret;

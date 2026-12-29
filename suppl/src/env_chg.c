@@ -76,7 +76,7 @@ int env_change(word segm, const char * const var, const char * const value)
 	DBG_ARGUMENTS( ("effective env=%u", segm) )
 
 	/* Check if the variable is already in */
-	if((offset = env_findVar(segm, var)) != 0xffff)
+	if((offset = env_findVar(segm, var)) != (word)-1)
 		/* Overwrite/delete variable */
 		DBG_RETURN_BI( !env_ovrVarOffset(segm, offset, 0, value))
 

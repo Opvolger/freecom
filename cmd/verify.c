@@ -32,7 +32,10 @@ char getverify(void);
 	__value [__al] __modify __exact [__ah]
 #endif
 
-#ifdef __GNUC__
+#ifdef __riscv
+#define setverify(a) dos_call(0x2e00 | (a), 0, 0, 0)
+#define getverify() ((char)dos_call(0x5400, 0, 0, 0))
+#elif defined(__GNUC__)
 static inline void setverify(char a)
 {
 	asm volatile("int $0x21":: "Rah"((char)0x2e), "Rdl"((char)0), "Ral"(a));

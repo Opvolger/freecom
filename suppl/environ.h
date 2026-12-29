@@ -50,8 +50,13 @@ typedef int (*ENV_WALKFUNC)(void *, word, word);
 
 #ifndef _MICROC_
 /* In order to use these macros, <dos.h> must be #include'd */
+#ifdef __riscv
+#define env_glbSeg peekseg(_psp, PSP_OFF_ENV)
+#define env_setGlbSeg(a) pokeseg(_psp, PSP_OFF_ENV, (a))
+#else
 #define env_glbSeg peekw(_psp, 0x2c)	/* return the current env seg addr */
 #define env_setGlbSeg(a) pokew(_psp, 0x2c, (a))	/* set the current env seg addr */
+#endif
 #else
 #define env_glbSeg env_glbSeg_()
 #define env_setGlbSeg env_setGlbSeg_

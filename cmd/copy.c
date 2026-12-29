@@ -168,11 +168,11 @@ ok:
 	statString = getString(deviceIn
 		? TEXT_COPY_COPIED_NO_END
 		: TEXT_COPY_COPIED);
-	startTime = *(unsigned far *)MK_FP(0x40,0x6c);
+	startTime = BIOS_TICKS;
 
 	ctrlz = 0;
 	while((rd = farread(fdin, buffer, size)) != 0) {
-		if(rd == 0xffff) {
+		if(rd == (unsigned)-1) {
 			retval = 1;
 			goto _exit;
 		}
@@ -191,7 +191,7 @@ ok:
 						/* statistics */
 		copied += rd;	
 			
-		now = *(unsigned far *)MK_FP(0x40,0x6c);
+		now = BIOS_TICKS;
 		
 		if(!doStat
 		 && now - startTime > 15 * 18

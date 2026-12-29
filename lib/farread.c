@@ -60,7 +60,7 @@ static unsigned DOSreadwrite(int fd, void far *buffer, unsigned size,
 	r.r_dx = FP_OFF(buffer);
     r.r_ds = FP_SEG(buffer);
 	intrpt(0x21, &r);
-    return( ( r.r_flags & 1 ) ? 0xFFFF : r.r_ax );
+    return( ( r.r_flags & 1 ) ? (unsigned)-1 : r.r_ax );
 }
 
 
@@ -150,7 +150,7 @@ static int sfn_creat_common(const char *pathname, int attr, int new)
 
 	intrpt( 0x21, &r );
 
-	if( ( r.r_flags & 1 ) ) r.r_ax = 0xFFFF;
+	if( ( r.r_flags & 1 ) ) r.r_ax = (unsigned)-1;
 
 	return( r.r_ax );
 #endif

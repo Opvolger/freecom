@@ -159,7 +159,7 @@ int vsprintf(char *buff, const char * fmt, va_list arg)
 int do_printf(FILE *f, const char * fmt, va_list arg)
 {
   int base;
-  char s[11];
+  char s[3 * sizeof(long) + 2];
   char far * p;
   int c, flag, size, fill, precision;
   int longarg;

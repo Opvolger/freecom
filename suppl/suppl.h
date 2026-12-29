@@ -206,7 +206,7 @@ char *stpcat(char * const dst, const char * const src);
 #endif
 
 
-#if defined(__WATCOMC__) || defined(__GNUC__)
+#if defined(__WATCOMC__) || (defined(__GNUC__) && !defined(__riscv))
 char *stpcpy(char * const dst, const char * const src);
 /*	Copy src into dst
 	Return pointer to '\0' terminator of dst

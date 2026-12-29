@@ -130,7 +130,7 @@ int stack_check(const char *commandline)
   return 0;
 }
 
-#ifdef __GNUC__
+#if defined(__GNUC__) && !defined(__riscv)
 int dup(int fd)
 {
   int ret;
@@ -269,7 +269,11 @@ void execute(char *first, char *rest, int lh_lf)
      * command.com PSP, but FreeCOM is an exe...
      */
 #else
+#ifdef __riscv
+	set_isrfct(0x23, child_cbreak_handler);
+#else
 	set_isrfct(0x23, kswapContext->cbreak_hdlr);
+#endif
 #endif
 #ifdef FEATURE_XMS_SWAP
     {
@@ -814,6 +818,7 @@ int process_input(int xflag, char *commandline)
 
       /* Go Interactive */
 		interactive_command = 1;		/* directly entered by user */
+		ctrlBreak = 0;		/* it ended the last command, not this one */
 		/* Ensure the prompt starts at column #0 */
 		if(echo && (mywherex()>1))
 			outc('\n');

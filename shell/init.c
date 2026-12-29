@@ -67,8 +67,10 @@ int dispExitcode = 0;
 void exitfct(void)
 {
 	unloadMsgs();        /* free the message strings segment */
+#ifndef __riscv
 	OwnerPSP = oldPSP;
 	pspTermAddr = termAddr;
+#endif
 #ifdef FEATURE_XMS_SWAP
 	XMSexit();
 #endif
@@ -181,12 +183,14 @@ int initialize(void)
 /* Set up the host environment of COMMAND.COM */
 
 	/* Give us shell privileges */
+#ifndef __riscv			/* the kernel handles the end of a shell */
 	myPID = _psp;
 	termAddr = pspTermAddr;
 	pspTermAddr = terminateFreeCOMHook;
 	oldPSP = OwnerPSP;
-	atexit(exitfct);
 	OwnerPSP = _psp;
+#endif
+	atexit(exitfct);
 
 	/* Install the dummy handlers for Criter and ^Break */
 /*	initCBreak(); */
@@ -515,7 +519,7 @@ int initialize(void)
 	dosParamDosExec.FCB2 = dosFCB2;
 	/* overlPtr1;		not used by this exec */
 	/* overlPtr2;		not used by this exec */
-#else
+#elif !defined(__riscv)		/* that kernel has no INT 24h yet */
 	/* re-use the already loaded Module */
 	set_isrfct(0x24,
 	 MK_FP(FP_SEG(kswapContext->cbreak_hdlr), kswapContext->ofs_criter));

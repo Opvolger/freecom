@@ -607,9 +607,9 @@ static int dir_print_header(int drive)
 
   struct media_id
   {
-    int info_level;
-    int serial1;
-    int serial2;
+    unsigned short info_level;
+    unsigned short serial1;
+    unsigned short serial2;
     char vol_id[11];
     char file_sys[8];
   }
@@ -742,14 +742,14 @@ static int dir_print_free(unsigned long dirs)
   struct {
   	unsigned short whatever;
   	unsigned short version;
-  	unsigned long  sectors_per_cluster; 
-  	unsigned long  bytes_per_sector;
-  	unsigned long  free_clusters;
-  	unsigned long  total_clusters;
-  	unsigned long  available_physical_sectors;
-  	unsigned long  total_physical_sectors;
-  	unsigned long  free_allocation_units; 
-  	unsigned long  total_allocation_units; 
+  	dword  sectors_per_cluster; 
+  	dword  bytes_per_sector;
+  	dword  free_clusters;
+  	dword  total_clusters;
+  	dword  available_physical_sectors;
+  	dword  total_physical_sectors;
+  	dword  free_allocation_units; 
+  	dword  total_allocation_units; 
   	unsigned char  reserved[8];
   	} FAT32_Free_Space;
   static char rootname[] = "C:\\";	

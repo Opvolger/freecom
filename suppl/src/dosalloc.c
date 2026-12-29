@@ -156,7 +156,7 @@ word DOSalloc(word length, int mode)
 			length = (mode & 0x10)? _BX: 0;	/* allocation failed */
 		else					/* allocation OK; update name field */
 			_fmemcpy(MK_FP(SEG2MCB(length), MCB_OFF_NAME)
-			 , MK_FP(SEG2MCB(_psp), MCB_OFF_NAME), 8);
+			 , MK_FP(SEG2MCB(_psp), MCB_OFF_NAME), 16 - MCB_OFF_NAME);
 
 		if((mode & 0xF) != 0xF) {
 		/* reset allocation strategy */

@@ -49,5 +49,5 @@ word GetFirstMCB(void)
 
 	_AH = 0x52;
 	geninterrupt(0x21);
-	return peekw(_ES, _BX - 2);
+	return peekseg(_ES - 1, _BX + 16 - sizeof(word));
 }

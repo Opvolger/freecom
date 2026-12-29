@@ -59,7 +59,7 @@ word mcb_first(void)
 	ofs = _BX;			/* mcb:ofs := pointer to list of lists */
 	mcb = _ES;
 
-	if(ofs < 2) --mcb, ofs += 16;	/* Avoid the segment warp */
+	if(ofs < sizeof(word)) --mcb, ofs += 16;	/* Avoid the segment warp */
 
-	DBG_RETURN_U( peekw(mcb, ofs - 2) )	/* 1st MCB */
+	DBG_RETURN_U( peekseg(mcb, ofs - sizeof(word)) )	/* 1st MCB */
 }

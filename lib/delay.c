@@ -6,7 +6,7 @@
 
 #include "../config.h"
 
-#ifdef __GNUC__
+#if defined(__GNUC__) && !defined(__riscv)
 
 #include <portable.h>
 #include "../include/timefunc.h"

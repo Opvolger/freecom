@@ -112,7 +112,7 @@ int mcb_walk(word mcb, const MCB_WALKFUNC fct, void * const arg)
 
 		if((ofs = (*fct)(arg, mcb)) != 0	/* call fct & break if necessary */
 		 || MCBtype == 'Z') break;	/* end of chain */
-		mcb += peekw(mcb, MCB_OFF_SIZE) + 1;	/* advance to next MCB */
+		mcb += peekseg(mcb, MCB_OFF_SIZE) + 1;	/* advance to next MCB */
 	}
 
 	if(UMBLink == 0) {	/* unlink UMBs */

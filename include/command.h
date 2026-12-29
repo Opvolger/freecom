@@ -46,8 +46,13 @@ enum InternalErrorCodes {
 #define PROMPTVAR "PROMPT"
 #define PATHVAR "PATH"
 
+#ifdef __riscv
+#define EnvSeg (_psp_ptr->env)
+#define OwnerPSP (_psp_ptr->parent)
+#else
 #define EnvSeg (*(unsigned far*)MK_FP(_psp, 0x2c))
 #define OwnerPSP (*(unsigned far *)MK_FP(_psp, 0x16))
+#endif
 
 extern const char shellver[];
 extern const char shellname[];
@@ -67,8 +72,12 @@ enum
 };
 
 /* prototypes for INIT.C */
+#ifdef __riscv			/* 0: go on; 1: end the program */
+int cbreak_handler(void), child_cbreak_handler(void), dummy_criter_handler(void);
+#else
 extern void ASMINTERRUPT dummy_criter_handler();
 extern void ASMINTERRUPT cbreak_handler();
+#endif
 extern void far cdecl terminateFreeCOMHook(void);
 extern void far * far termAddr;
 extern word far myPID;

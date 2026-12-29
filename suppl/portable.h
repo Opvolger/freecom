@@ -133,7 +133,9 @@ int longcmp(long d1, long d2);
 #include "p-watcom.h"
 #endif
 
-#ifdef __GNUC__
+#ifdef __riscv
+#include "p-riscv.h"
+#elif defined(__GNUC__)
 #include "p-gcc.h"
 #endif
 
@@ -141,6 +143,11 @@ int longcmp(long d1, long d2);
 
 #ifndef strend
 #define strend(s)	strchr((s), '\0')
+#endif
+
+#ifndef peekseg			/* a segment number or size in memory */
+# define peekseg peekw
+# define pokeseg pokew
 #endif
 
 /*----------------------------------------------------------------------*/

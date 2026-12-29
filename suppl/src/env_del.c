@@ -65,7 +65,7 @@ void env_delete(word segm)
   
  	DBG_ARGUMENTS( ("effective env=%u", segm) )
   
- 	pokew(SEG2MCB(segm), MCB_OFF_OWNER, _psp);
+ 	pokeseg(SEG2MCB(segm), MCB_OFF_OWNER, _psp);
  	freeBlk(segm);
  	chkMem
  	/* Make sure the deleted segment won't be referenced */

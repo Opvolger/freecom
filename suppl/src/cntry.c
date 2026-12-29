@@ -106,7 +106,7 @@ co(mpilers):
 
 #include "initsupl.loc"
 
-#ifdef __GNUC__
+#if defined(__GNUC__) && !defined(__riscv)
 #include <libi86/string.h>
 #endif
 
@@ -157,7 +157,7 @@ static void savePtr_(int *len, char far * *tbl, byte far * *ptr)
 {	byte far *p;
 
 	p = *ptr;
-	if((*len = *(word far*)p) <= 0x80)
+	if((*len = *(unsigned short far*)p) <= 0x80)
 		p -= 0x80;
 	p += 2;
 	if((*tbl = (char far*)p) == 0)		/* no table --> no length */
@@ -271,7 +271,7 @@ Country *nlsNewInfo(void)
 #define getbyte(idx)	buf[(idx)]
 #define getword(idx)	(*(word*)&buf[(idx)])
 #define cpybyte(field,idx)	(suppl_cntry.field = buf[(idx)])
-#define cpyword(field,idx)	(suppl_cntry.field = (*(word*)&buf[(idx)]))
+#define cpyword(field,idx)	(suppl_cntry.field = (*(unsigned short*)&buf[(idx)]))
 #define cpymem(field,idx)	memcpy(suppl_cntry.field, &buf[(idx)]		\
 			, sizeof(suppl_cntry.field) - 1)
 
